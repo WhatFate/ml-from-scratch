@@ -1,6 +1,7 @@
 import numpy as np
 from src.metrics import log_loss
 
+
 def _sigmoid(z):
     z = np.asarray(z, dtype=float)
     result = np.zeros_like(z)

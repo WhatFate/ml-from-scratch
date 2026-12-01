@@ -1,6 +1,7 @@
 import numpy as np
 from src.metrics import euclidean_distances, manhattan_distances
 
+
 class KNNClassifier:
     def __init__(self, k=3, metric="euclidean"):
         self.k = k

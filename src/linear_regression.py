@@ -1,5 +1,6 @@
 import numpy as np
 
+
 class MyLinearRegression:
     """Linear regression trained with gradient descent (MSE loss).
 
