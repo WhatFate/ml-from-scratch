@@ -6,6 +6,7 @@ import numpy as np
 def mean_absolute_error(y_true, y_pred):
     return np.mean(np.abs(y_true - y_pred))
 
+
 def mean_squared_error(y_true, y_pred):
     return np.mean((y_true - y_pred) ** 2)
 
@@ -14,6 +15,7 @@ def mean_squared_error(y_true, y_pred):
 
 def accuracy_score(y_true, y_pred):
     return np.mean(y_true == y_pred)
+
 
 def precision_score(y_true, y_pred):
     TP = np.sum((y_true == 1) & (y_pred == 1))
@@ -24,6 +26,7 @@ def precision_score(y_true, y_pred):
     FP = np.sum((y_true == 0) & (y_pred == 1))
     return TP / (TP + FP)
 
+
 def recall_score(y_true, y_pred):
     TP = np.sum((y_true == 1) & (y_pred == 1))
 
@@ -32,6 +35,7 @@ def recall_score(y_true, y_pred):
 
     FN = np.sum((y_true == 1) & (y_pred == 0))
     return TP / (TP + FN)
+
 
 def f1_score(y_true, y_pred):
     precision = precision_score(y_true, y_pred)
@@ -55,5 +59,26 @@ def log_loss(y, p):
 def euclidean_distances(x, X_train):
     return np.sqrt(np.sum((x - X_train) ** 2, axis=1))
 
+
 def manhattan_distances(x, X_train):
     return np.sum(np.abs(x - X_train), axis=1)
+
+
+# ---------- Model evaluation ----------
+
+def report(name, y_true, y_pred):
+    """Print Accuracy, Precision and Recall as percentages."""
+    accuracy = accuracy_score(y_true, y_pred) * 100
+    precision = precision_score(y_true, y_pred) * 100
+    recall = recall_score(y_true, y_pred) * 100
+
+    print(
+        f"{name:<18} accuracy = {accuracy:5.1f}%   "
+        f"precision = {precision:5.1f}%   "
+        f"recall = {recall:5.1f}%"
+    )
+
+
+def agreement(pred_a, pred_b):
+    """Proportion of samples where two models agree."""
+    return np.mean(pred_a == pred_b)
