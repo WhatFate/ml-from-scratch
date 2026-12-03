@@ -56,7 +56,9 @@ ml-from-scrtch/
 ```bash
 git clone https://github.com/WhatFate/ml-from-scratch
 cd ml-from-scratch
+
 pip install -r requirements.txt
+pip install -e .
 ```
 
 ## Usage
