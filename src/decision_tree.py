@@ -106,7 +106,7 @@ def _print_tree(node, depth=0):
         print(indent + f"class {node['value']}")
         return
 
-    print(indent + f"if x[{node['feature']}] < {node['threshold']}:")
+    print(indent + f"if x[{node['feature']}] < {node['threshold']:.3f}:")
     _print_tree(node["left"], depth + 1)
     print(indent + "else:")
     _print_tree(node["right"], depth + 1)

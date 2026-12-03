@@ -7,24 +7,22 @@ Machine learning algorithms implemented from scratch with NumPy and compared wit
 - **Linear regression**: gradient descent with MSE loss.
 - **Logistic regression**: numerically stable sigmoid, log loss, and gradient descent.
 - **k-nearest neighbors**: Euclidean and Manhattan distance, majority vote.
+- **Decision tree**: recursive splitting, Gini impurity, and Entropy.
 - **Metrics and baselines**: MSE, MAE, accuracy, precision, recall, F1, distance functions, min-max scaling, and simple baseline models.
 
 ## Results
 
-On a synthetic dataset (1000 samples, 4 features, 30% positive class), logistic regression from scratch:
+The notebooks use the same synthetic dataset (500 samples, 4 features, 30% positive class) to investigate different classification algorithms.
 
-- reaches 85.5% accuracy, 76.1% precision, and 66.0% recall on the test set;
-- makes the same predictions as scikit-learn on 100% of test samples;
-- beats the majority-class baseline, which never finds a positive sample (recall 0%)
+Each model is implemented from scratch and compared with scikit-learn.
 
-On the same dataset, k-NN from scratch (k=3):
+The experiments cover:
+- Model performance compared with a majority-class baseline.
+- Prediction agreement with scikit-learn.
+- The effects of feature scaling and irrelevant features.
+- The impact of model-specific hyperparameters.
 
-- reaches 80.5% accuracy, 65.2% precision, and 56.6% recall on the test set;
-- makes the same predictions as scikit-learn on 100% of test samples;
-- needs feature scaling: with one feature on a 1000x larger scale, accuracy drops to 67.5%, below the majority-class baseline (73.5%), and min-max scaling brings it back to 79.5%;
-- loses accuracy as noise features are added: with 100 extra noise features it falls to 68.0%.
-
-See the notebooks for details and plots.
+See the notebooks for evaluation results, experiments, and plots.
 
 ## Project structure
 
@@ -33,16 +31,18 @@ ml-from-scrtch/
 │
 ├── notebooks/                         # Comparison of my models and scikit-learn
 │   ├── 01_linear_regression.ipynb
-│   └── 02_logistic_regression.ipynb
-│   └── 03_knn.ipynb
+│   ├── 02_logistic_regression.ipynb
+│   ├── 03_knn.ipynb
+│   └── 04_decision_tree.ipynb
 │
 ├── src/                               # My models and metrics
 │   ├── __init__.py
 │   ├── baseline.py
+│   ├── decision_tree.py
 │   ├── knn.py
 │   ├── linear_regression.py
 │   ├── logistic_regression.py
-│   └── metrics.py
+│   ├── metrics.py
 │   └── preprocessing.py
 │
 ├── .gitignore
