@@ -24,15 +24,19 @@ def information_gain(y, y_left, y_right, impurity):
     return impurity(y) - weighted_impurity
 
     
-def best_split(X, y, impurity):
-    """Return (feature, threshold, gain) of the best split, or None if there is none."""
+def best_split(X, y, impurity, rng=None, max_features=None):
     X = np.asarray(X)
     y = np.asarray(y)
 
     best = None
     best_gain = -np.inf
     
-    for feature in range(X.shape[1]):
+    if max_features is None:
+        features = range(0, X.shape[1])
+    else:
+        features = rng.choice(X.shape[1], size=max_features, replace=False)
+    
+    for feature in features:
         values = np.unique(X[:, feature])
         thresholds = (values[:-1] + values[1:]) / 2
 
@@ -56,7 +60,7 @@ def make_leaf(y):
     return {"leaf": True, "value": majority_class(y)}
 
 
-def build_tree(X, y, depth, max_depth, min_samples_split, impurity):
+def build_tree(X, y, depth, max_depth, min_samples_split, impurity, max_features=None, rng=None):
     """Recursively build a tree of nested dicts (leaf or split node)."""
     is_pure = len(np.unique(y)) == 1
     too_deep = depth >= max_depth
@@ -65,7 +69,7 @@ def build_tree(X, y, depth, max_depth, min_samples_split, impurity):
     if is_pure or too_deep or too_small:
         return make_leaf(y)
     
-    split = best_split(X, y, impurity)
+    split = best_split(X, y, impurity, max_features=max_features, rng=rng)
 
     if split is None:
         return make_leaf(y)
@@ -77,8 +81,8 @@ def build_tree(X, y, depth, max_depth, min_samples_split, impurity):
     
     mask = X[:, feature] < threshold
     
-    left = build_tree(X[mask], y[mask], depth + 1, max_depth, min_samples_split, impurity)
-    right = build_tree(X[~mask], y[~mask], depth + 1, max_depth, min_samples_split, impurity)
+    left = build_tree(X[mask], y[mask], depth + 1, max_depth, min_samples_split, impurity, max_features, rng)
+    right = build_tree(X[~mask], y[~mask], depth + 1, max_depth, min_samples_split, impurity, max_features, rng)
     
     return {
         "leaf": False,
@@ -121,7 +125,7 @@ class DecisionTreeClassifier():
         "entropy": entropy
     }
     
-    def __init__(self, max_depth=3, min_samples_split=2, criterion="gini"):
+    def __init__(self, max_depth=3, min_samples_split=2, criterion="gini", max_features=None, random_state=None):
         if criterion not in self.criteria:
             raise ValueError(
                 f"Unsupported criterion: {criterion}. "
@@ -131,18 +135,24 @@ class DecisionTreeClassifier():
         self.max_depth = max_depth
         self.min_samples_split = min_samples_split
         self.criterion = criterion
+        self.max_features = max_features
+        self.random_state = random_state
         self.tree = None
         
     def fit(self, X, y):
         """Build the tree. X: (n, d), y: (n,). Returns self."""
+        rng = np.random.default_rng(self.random_state)
+        
         self.tree = build_tree(
             np.asarray(X), np.asarray(y),
             depth=0,
             max_depth=self.max_depth,
             min_samples_split=self.min_samples_split,
             impurity=self.criteria[self.criterion],
+            max_features = self.max_features,
+            rng=rng
         )
-
+        
         return self
     
     def predict(self, X):

@@ -11,7 +11,7 @@ def _sigmoid(z):
     
     return result
 
-class MyLogisticRegression:
+class LogisticRegression:
     """Binary logistic regression trained with gradient descent (log loss).
 
     Parameters:
