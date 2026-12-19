@@ -1,26 +1,31 @@
 # ml-from-scratch
 
-Machine learning algorithms implemented from scratch with NumPy and compared with scikit-learn.
+I implemented machine learning algorithms from scratch using only NumPy and compared my implementations with scikit-learn models.
 
 ## What's inside
 
-- **Linear regression**: gradient descent with MSE loss.
-- **Logistic regression**: numerically stable sigmoid, log loss, and gradient descent.
-- **k-nearest neighbors**: Euclidean and Manhattan distance, majority vote.
-- **Decision tree**: recursive splitting, Gini impurity, and Entropy.
+- **Linear regression**: model parameters optimized using gradient descent with MSE loss
+- **Logistic regression**: uses a sigmoid function and log loss, with model parameters optimized using gradient descent.
+- **k-nearest neighbors**: calculates Euclidean or Manhattan distances to find the k nearest neighbors using majority voting for classification.
+- **Decision tree**: recursively splits data using Gini impurity or entropy as splitting criteria.
+- **Bagging**: combines multiple models trained on bootstrap samples to reduce prediction variance.
+- **Random Forest**: combines decision trees using bootstrap sampling and random feature selection.
 - **Metrics and baselines**: MSE, MAE, accuracy, precision, recall, F1, distance functions, min-max scaling, and simple baseline models.
 
 ## Results
 
-The notebooks use the same synthetic dataset (500 samples, 4 features, 30% positive class) to investigate different classification algorithms.
+The notebooks use synthetic datasets designed for different experiments and model comparisons.
 
 Each model is implemented from scratch and compared with scikit-learn.
 
 The experiments cover:
-- Model performance compared with a majority-class baseline.
+- Model performance compared with baseline models.
 - Prediction agreement with scikit-learn.
 - The effects of feature scaling and irrelevant features.
 - The impact of model-specific hyperparameters.
+- Bias-Variance Tradeoff and prediction stability across multiple training runs.
+- The effect of Bagging and Random Forest on prediction variance.
+- Out-of-Bag (OOB) evaluation compared with validation accuracy.
 
 See the notebooks for evaluation results, experiments, and plots.
 
@@ -33,20 +38,24 @@ ml-from-scrtch/
 │   ├── 01_linear_regression.ipynb
 │   ├── 02_logistic_regression.ipynb
 │   ├── 03_knn.ipynb
-│   └── 04_decision_tree.ipynb
+│   ├── 04_decision_tree.ipynb
+│   └── 05_bagging_random_forest.ipynb
 │
 ├── src/                               # My models and metrics
 │   ├── __init__.py
+│   ├── bagging.py
 │   ├── baseline.py
 │   ├── decision_tree.py
 │   ├── knn.py
 │   ├── linear_regression.py
 │   ├── logistic_regression.py
 │   ├── metrics.py
-│   └── preprocessing.py
+│   ├── preprocessing.py
+│   └── random_forest.py
 │
 ├── .gitignore
 ├── LICENSE
+├── pyproject.toml
 ├── README.md
 └── requirements.txt
 ```
@@ -95,8 +104,5 @@ Run it from the root of the repository.
 
 ## Roadmap
 
-- Decision tree
 - Gradient checking tests
-- Feature scaling for gradient descent models
 - L2 regularization
-- Experiments with the learning rate
