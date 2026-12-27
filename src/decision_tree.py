@@ -3,12 +3,14 @@ import numpy as np
 # ---------- Impurity measures ----------
 
 def gini(y):
+    """Gini impurity of class labels y: (n,). Returns a float."""
     p = np.bincount(y) / len(y)
 
     return 1 - np.sum(p ** 2)
 
 
 def entropy(y):
+    """Entropy (base 2) of class labels y: (n,). Returns a float."""
     p = np.bincount(y) / len(y)
     p = p[p > 0]  # avoid log2(0)
 
@@ -17,14 +19,25 @@ def entropy(y):
 # ---------- Finding the best split ----------
     
 def information_gain(y, y_left, y_right, impurity):
+    """Impurity of y minus the weighted impurity of its two parts.
+
+    impurity is any function that takes an array and returns a number
+    (gini, entropy, or variance for regression).
+    """
     n = len(y)
     weighted_impurity = (len(y_left) / n * impurity(y_left)
                          + len(y_right) / n * impurity(y_right))
 
     return impurity(y) - weighted_impurity
 
-    
+
 def best_split(X, y, impurity, rng=None, max_features=None):
+    """Return (feature, threshold, gain) of the best split, or None if there is none.
+
+    X: (n, d), y: (n,). If max_features is set, only that many randomly
+    chosen features are considered (rng is required then). On equal gain
+    the first split found wins.
+    """
     X = np.asarray(X)
     y = np.asarray(y)
 
@@ -53,10 +66,12 @@ def best_split(X, y, impurity, rng=None, max_features=None):
 # ---------- Building the tree ----------
 
 def majority_class(y):
+    """Most frequent class in y: (n,) of non-negative integers. Ties go to the smaller label."""
     return np.argmax(np.bincount(y))
 
 
 def make_leaf(y):
+    """Leaf that predicts the majority class of y."""
     return {"leaf": True, "value": majority_class(y)}
 
 
@@ -95,6 +110,7 @@ def build_tree(X, y, depth, max_depth, min_samples_split, impurity, max_features
 # ---------- Prediction and printing ----------
     
 def predict_one(node, x):
+    """Walk the tree from node for one object x: (d,). Returns the value of the leaf reached."""
     if node["leaf"]:
         return node["value"]
 
@@ -102,8 +118,10 @@ def predict_one(node, x):
         return predict_one(node["left"], x)
 
     return predict_one(node["right"], x)
-    
+
+
 def _print_tree(node, depth=0):
+    """Print the tree as nested if/else rules."""
     indent = "    " * depth
 
     if node["leaf"]:
