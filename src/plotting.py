@@ -1,6 +1,57 @@
 import numpy as np
 import matplotlib.pyplot as plt
+from src.metrics import accuracy_score
 
+
+def plot_predictions(y_true, y_pred, title):
+    """Scatter of predictions vs. true values with the ideal diagonal.
+
+    y_true, y_pred: arrays of shape (n,). Points on the red line are perfect predictions.
+    """
+    plt.scatter(y_true, y_pred, alpha=0.5)
+    limits = [y_true.min(), y_true.max()]
+    plt.plot(limits, limits, color="red")
+    
+    plt.xlabel("true y")
+    plt.ylabel("predicted y")
+    plt.title(title)
+    
+    plt.show()
+
+
+def plot_accuracy_by_n_estimators(
+    X_val, y_val,
+    my_train_accuracies, sk_train_accuracies, 
+    my_val_accuracies, sk_val_accuracies,
+    baseline,
+    n_estimators_arr, 
+    title
+):
+    """Plot train and validation accuracy of my model and scikit-learn against the number of trees.
+
+    Each accuracy argument is a list with one value per entry of n_estimators_arr.
+    The gray line is the accuracy of the fitted baseline on (X_val, y_val).
+    """
+    
+    plt.figure(figsize=(10, 5))
+
+    plt.plot(n_estimators_arr, my_train_accuracies, marker="o", label="Mine (Train)")
+    plt.plot(n_estimators_arr, sk_train_accuracies, marker="o", linestyle="--", label="Sklearn (Train)")
+    plt.plot(n_estimators_arr, my_val_accuracies, marker="o", label="Mine (Validation)")
+    plt.plot(n_estimators_arr, sk_val_accuracies, marker="o", linestyle="--", label="Sklearn (Validation)")
+
+    plt.axhline(accuracy_score(y_val, baseline.predict(X_val)), color="gray", linestyle=":", label="Baseline")
+
+    plt.title(title)
+    plt.xlabel("n_estimators")
+    plt.ylabel("accuracy")
+
+    plt.xticks(n_estimators_arr)
+    plt.legend()
+    plt.grid(alpha=0.3)
+
+    plt.show()
+    
 
 def plot_mse_by_n_estimators(
     model_train_mse, 
