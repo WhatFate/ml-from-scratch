@@ -1,6 +1,6 @@
 import numpy as np
-from src.decision_tree import DecisionTreeClassifier as MyDecisionTree
-from src.decision_tree import majority_class
+from src.models.decision_tree import DecisionTreeClassifier as MyDecisionTree
+from src.models.decision_tree import majority_class
 
 def bootstrap_sample(X, y, rng):
     """Draw a bootstrap sample (n objects with replacement) from X, y.

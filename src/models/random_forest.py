@@ -1,6 +1,6 @@
 import numpy as np
-from src.decision_tree import DecisionTreeClassifier, majority_class
-from src.bagging import bootstrap_sample
+from src.models.decision_tree import DecisionTreeClassifier, majority_class
+from src.models.bagging import bootstrap_sample
 
 class RandomForestClassifier:
     """Random forest for classification: bagging of decision trees with

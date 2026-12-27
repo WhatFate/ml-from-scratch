@@ -1,5 +1,5 @@
 import numpy as np
-from src.decision_tree import best_split, predict_one
+from src.models.decision_tree import best_split, predict_one
 
 # ---------- Impurity measure ----------
 

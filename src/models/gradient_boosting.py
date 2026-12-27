@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.regression_tree import RegressionTree
+from src.models.regression_tree import RegressionTree
 
 
 class GradientBoostingRegressor:

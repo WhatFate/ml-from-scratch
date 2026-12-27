@@ -1,6 +1,5 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from src.metrics import mean_squared_error
 
 
 def plot_mse_by_n_estimators(
