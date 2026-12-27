@@ -1,6 +1,5 @@
 import numpy as np
 
-
 # ---------- Regression metrics ----------
 
 def mean_absolute_error(y_true, y_pred):
@@ -9,7 +8,6 @@ def mean_absolute_error(y_true, y_pred):
 
 def mean_squared_error(y_true, y_pred):
     return np.mean((y_true - y_pred) ** 2)
-
 
 # ---------- Classification metrics ----------
 
@@ -46,13 +44,11 @@ def f1_score(y_true, y_pred):
 
     return 2 * precision * recall / (precision + recall)
 
-
 # ---------- Classification loss ----------
 
 def log_loss(y, p):
     p = np.clip(p, 1e-15, 1 - 1e-15)
     return -np.mean(y * np.log(p) + (1 - y) * np.log(1 - p))
-
 
 # ---------- Distance functions ----------
 
@@ -62,7 +58,6 @@ def euclidean_distances(x, X_train):
 
 def manhattan_distances(x, X_train):
     return np.sum(np.abs(x - X_train), axis=1)
-
 
 # ---------- Model evaluation ----------
 
